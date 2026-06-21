@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bambino — Marketing Strategy Research Brief</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --violet-deep: #2D1B69;
+    --violet: #4A2C8F;
+    --magenta: #E91E8C;
+    --magenta-light: #FF4DB8;
+    --bg: #FAFAF9;
+    --ink: #1A1A2E;
+    --muted: #6B7280;
+    --card: #FFFFFF;
+    --line: #ECE9F2;
+    --highlight: #FBF0F7;
+    --radius: 16px;
+    --shadow: 0 1px 2px rgba(45,27,105,0.04), 0 8px 24px rgba(45,27,105,0.06);
+    --shadow-lg: 0 4px 12px rgba(45,27,105,0.08), 0 18px 48px rgba(45,27,105,0.10);
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.65;
+    font-size: 17px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 600;
+    line-height: 1.15;
+    color: var(--violet-deep);
+    margin: 0;
+  }
+
+  p { margin: 0 0 1.1em; }
+  a { color: var(--magenta); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  /* ---------- Layout ---------- */
+  .wrap {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 0 28px;
+  }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    background:
+      radial-gradient(900px 400px at 85% -10%, rgba(233,30,140,0.55), transparent 60%),
+      radial-gradient(700px 500px at 0% 110%, rgba(255,77,184,0.30), transparent 55%),
+      linear-gradient(135deg, var(--violet-deep) 0%, var(--violet) 100%);
+    color: #fff;
+    padding: 88px 0 76px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero .wrap { position: relative; z-index: 2; }
+  .hero .eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 0.28em;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--magenta-light);
+    margin-bottom: 22px;
+  }
+  .hero .brand {
+    font-family: 'Fraunces', serif;
+    font-size: 30px;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 28px;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .hero .brand .dot {
+    width: 11px; height: 11px; border-radius: 50%;
+    background: var(--magenta-light);
+    box-shadow: 0 0 0 5px rgba(255,77,184,0.22);
+  }
+  .hero h1 {
+    color: #fff;
+    font-size: clamp(38px, 6vw, 60px);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    max-width: 18ch;
+    margin-bottom: 22px;
+  }
+  .hero .sub {
+    font-size: 19px;
+    color: rgba(255,255,255,0.86);
+    max-width: 56ch;
+    margin-bottom: 30px;
+  }
+  .hero .meta {
+    font-size: 14px;
+    color: rgba(255,255,255,0.72);
+    border-top: 1px solid rgba(255,255,255,0.18);
+    padding-top: 20px;
+    display: flex;
+    gap: 28px;
+    flex-wrap: wrap;
+  }
+  .hero .meta b { color: #fff; font-weight: 600; }
+
+  /* ---------- Sticky nav ---------- */
+  nav.toc {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(250,250,249,0.86);
+    backdrop-filter: saturate(160%) blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  nav.toc .wrap {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    padding-top: 12px;
+    padding-bottom: 12px;
+    align-items: center;
+  }
+  nav.toc a {
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--violet);
+    padding: 7px 13px;
+    border-radius: 999px;
+    white-space: nowrap;
+    transition: background 0.15s, color 0.15s;
+  }
+  nav.toc a:hover { background: var(--highlight); text-decoration: none; }
+  nav.toc a.lead {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    color: var(--violet-deep);
+    margin-right: 4px;
+  }
+
+  /* ---------- Sections ---------- */
+  section { padding: 64px 0; border-bottom: 1px solid var(--line); }
+  section:last-of-type { border-bottom: none; }
+
+  .section-label {
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--magenta);
+    margin-bottom: 14px;
+  }
+  h2.section-title {
+    font-size: clamp(28px, 4vw, 38px);
+    margin-bottom: 14px;
+    letter-spacing: -0.01em;
+  }
+  .framing {
+    font-size: 19px;
+    color: var(--violet);
+    font-style: italic;
+    font-family: 'Fraunces', serif;
+    max-width: 62ch;
+    margin-bottom: 8px;
+  }
+
+  /* ---------- Executive summary ---------- */
+  .exec-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 36px 38px;
+    border: 1px solid var(--line);
+  }
+  .exec-list { list-style: none; margin: 0; padding: 0; }
+  .exec-list li {
+    position: relative;
+    padding-left: 40px;
+    margin-bottom: 22px;
+  }
+  .exec-list li:last-child { margin-bottom: 0; }
+  .exec-list li .n {
+    position: absolute;
+    left: 0; top: 1px;
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--magenta), var(--magenta-light));
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .exec-list li b { color: var(--violet-deep); }
+
+  /* ---------- Pillar cards ---------- */
+  .pillar {
+    background: var(--card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    border: 1px solid var(--line);
+    border-left: 5px solid var(--magenta);
+    padding: 38px 40px;
+    margin-top: 8px;
+  }
+  .pillar .num {
+    font-family: 'Fraunces', serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--magenta);
+    letter-spacing: 0.04em;
+    margin-bottom: 6px;
+  }
+  .pillar h3 {
+    font-size: 27px;
+    margin-bottom: 10px;
+  }
+  .pillar .frame {
+    font-style: italic;
+    font-family: 'Fraunces', serif;
+    color: var(--violet);
+    font-size: 18px;
+    margin-bottom: 26px;
+    padding-bottom: 22px;
+    border-bottom: 1px solid var(--line);
+  }
+  .block-h {
+    font-family: 'Inter', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--violet);
+    margin: 30px 0 12px;
+    display: flex; align-items: center; gap: 9px;
+  }
+  .block-h::before {
+    content: ""; width: 16px; height: 2px; border-radius: 2px;
+    background: var(--magenta);
+  }
+  .pillar p { color: var(--ink); }
+  .pillar p:last-child { margin-bottom: 0; }
+
+  .risk {
+    background: #FFF6FB;
+    border: 1px solid #F6D9EC;
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin-top: 8px;
+  }
+  .risk p { margin-bottom: 0.7em; font-size: 16px; color: #4A2C5F; }
+  .risk p:last-child { margin-bottom: 0; }
+  .risk strong { color: var(--magenta); }
+
+  /* ---------- Next actions ---------- */
+  ol.actions { list-style: none; counter-reset: act; margin: 6px 0 0; padding: 0; }
+  ol.actions li {
+    counter-increment: act;
+    position: relative;
+    background: var(--highlight);
+    border: 1px solid #F1E2EE;
+    border-radius: 12px;
+    padding: 16px 20px 16px 60px;
+    margin-bottom: 12px;
+  }
+  ol.actions li:last-child { margin-bottom: 0; }
+  ol.actions li::before {
+    content: counter(act);
+    position: absolute;
+    left: 16px; top: 14px;
+    width: 30px; height: 30px;
+    border-radius: 9px;
+    background: linear-gradient(135deg, var(--violet-deep), var(--violet));
+    color: #fff;
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 16px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  ol.actions li b { color: var(--violet-deep); }
+  ol.actions li, ol.actions li p { font-size: 16px; line-height: 1.55; }
+
+  /* ---------- Sequencing ---------- */
+  .seq-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 16px;
+    margin: 28px 0 36px;
+  }
+  .seq-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-top: 4px solid var(--magenta);
+    border-radius: 14px;
+    padding: 22px 22px 24px;
+    box-shadow: var(--shadow);
+  }
+  .seq-card .phase {
+    font-size: 12px; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--magenta); margin-bottom: 6px;
+  }
+  .seq-card h4 { font-size: 18px; margin-bottom: 8px; }
+  .seq-card p { font-size: 14.5px; color: var(--muted); margin: 0; }
+
+  .matrix {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 14px;
+    font-size: 15.5px;
+    background: var(--card);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+  .matrix th, .matrix td {
+    text-align: left;
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+  }
+  .matrix th {
+    background: var(--violet-deep);
+    color: #fff;
+    font-weight: 600;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .matrix tr:last-child td { border-bottom: none; }
+  .matrix td b { color: var(--violet-deep); }
+  .tag {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+  .tag.hi { background: #E7F8EE; color: #137a44; }
+  .tag.med { background: #FFF3E0; color: #b3650a; }
+  .tag.lo { background: #FBE9F3; color: #b41170; }
+
+  .callout {
+    background: linear-gradient(135deg, rgba(45,27,105,0.04), rgba(233,30,140,0.05));
+    border: 1px solid var(--line);
+    border-left: 5px solid var(--violet);
+    border-radius: 12px;
+    padding: 24px 28px;
+    margin-top: 28px;
+  }
+  .callout p:last-child { margin-bottom: 0; }
+
+  /* ---------- Footer ---------- */
+  footer {
+    background: var(--violet-deep);
+    color: rgba(255,255,255,0.75);
+    padding: 40px 0;
+    text-align: center;
+    font-size: 14px;
+  }
+  footer .brand { color: #fff; font-family: 'Fraunces', serif; font-size: 18px; font-weight: 600; }
+  footer .dot { color: var(--magenta-light); }
+
+  /* ---------- Print ---------- */
+  @media print {
+    nav.toc { display: none; }
+    .hero { background: var(--violet-deep) !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .pillar, .exec-card, .seq-card, .matrix { box-shadow: none; break-inside: avoid; }
+    section { break-inside: avoid; padding: 28px 0; }
+    body { font-size: 12pt; }
+  }
+
+  @media (max-width: 640px) {
+    .pillar, .exec-card { padding: 26px 22px; }
+    .hero { padding: 56px 0 48px; }
+    section { padding: 44px 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Marketing Strategy · Research Brief</div>
+    <div class="brand"><span class="dot"></span> Bambino</div>
+    <h1>A grounded plan for the next 90 days.</h1>
+    <p class="sub">Deep research across four marketing pillars — posters, community, partnerships, and LinkedIn — written for a solo founder building something quiet and local in Aberdeen.</p>
+    <div class="meta">
+      <span><b>Prepared for</b> &nbsp;Bambino Labs LTD · Aberdeen</span>
+      <span><b>Generated</b> &nbsp;21 June 2026</span>
+      <span><b>Success metric</b> &nbsp;Waitlist &amp; email growth</span>
+    </div>
+  </div>
+</header>
+
+<!-- NAV -->
+<nav class="toc">
+  <div class="wrap">
+    <a class="lead" href="#summary">Contents</a>
+    <a href="#summary">Executive Summary</a>
+    <a href="#posters">1 · Posters</a>
+    <a href="#facebook">2 · Facebook</a>
+    <a href="#nhs">3 · NHS &amp; NCT</a>
+    <a href="#linkedin">4 · LinkedIn</a>
+    <a href="#sequencing">Sequencing</a>
+  </div>
+</nav>
+
+<!-- EXECUTIVE SUMMARY -->
+<section id="summary">
+  <div class="wrap">
+    <div class="section-label">The view from above</div>
+    <h2 class="section-title">Executive summary</h2>
+    <p class="framing">Four channels, one truth: Bambino grows by being useful and local before it ever asks for anything. The brand voice isn't a constraint on the marketing — it <em>is</em> the marketing.</p>
+    <div class="exec-card" style="margin-top:28px;">
+      <ul class="exec-list">
+        <li><span class="n">1</span><b>Lead with the room, not the app.</b> Across every pillar, the winning move is to give value first and mention Bambino last. The Facebook rejection, the NHS gatekeeping, and LinkedIn's allergy to consumer ads all point the same way: trust is earned by being a good local citizen, then quietly inviting people in. "Quiet belonging" is precisely the posture these channels reward.</li>
+        <li><span class="n">2</span><b>Posters and an owned Facebook group are your fast, controllable engines.</b> They are low-cost, founder-executable this week, and convert directly to email — provided every poster carries a unique tracked QR pointing at a single-purpose waitlist page, and the group is seeded warm before anyone arrives.</li>
+        <li><span class="n">3</span><b>NHS Grampian is a slow-burn credibility layer, not a near-term acquisition channel — and it carries real compliance weight.</b> Pursue "permission to be visible" via the Maternity Voices Partnership and NCT, not formal endorsement. A single careless marketing claim could reclassify Bambino as a medical device; a safeguarding gap could be existential. Treat this pillar with rigour and patience.</li>
+        <li><span class="n">4</span><b>On LinkedIn, do the opposite of advertising.</b> Skip Lead Gen ads (CPLs of £70–100, audience too narrow, can't target "pregnant"). Instead, post as the founder about the Aberdeen working-parent reality and build-in-public. It will produce tens — not hundreds — of high-trust sign-ups, and it's free.</li>
+        <li><span class="n">5</span><b>The unifying asset is a waitlist page that turns attention into email.</b> One mobile-first page, one field, the local hook echoed back, a GDPR-clean consent line, and a hidden-until-flattering "X parents already joined" counter. Build this first; every other pillar feeds it.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- PILLAR 1: POSTERS -->
+<section id="posters">
+  <div class="wrap">
+    <div class="section-label">Pillar One</div>
+    <h2 class="section-title">Guerrilla poster campaign</h2>
+    <p class="framing">Aberdeen is small enough that the right wall in the right café reaches the right person — if you can measure it.</p>
+
+    <div class="pillar">
+      <div class="num">PILLAR 01 — PHYSICAL · ABERDEEN</div>
+      <h3>Two worlds, two playbooks, one tracked QR</h3>
+      <div class="frame">The campaign isn't "put up posters." It's two distinct workflows — warm in-person asks at independents, and a slow permission process at NHS venues — both pointing at one measurable signup page.</div>
+
+      <div class="block-h">Key findings</div>
+      <p>The single most important reframe is that this campaign splits cleanly into two worlds that share nothing but the artwork. <b>NHS Grampian venues are not somewhere you "place a poster" — they're somewhere a staff member agrees to display your information</b>, judged against infection-control and governance standards, behind a practice manager or communications gatekeeper. The independent layer — cafés, soft play, baby shops — is the real guerrilla play, where a face, a story, and a good-looking poster gets you on the wall the same day. Plan them as separate tracks and never let the slow one block the fast one.</p>
+      <p>The highest-yield, most on-brand venues are Aberdeen's independent West End cafés — the city's young-family district. Real, suitable targets include <b>Books and Beans</b> (Belmont Street, a community noticeboard culture), <b>The Coffee House</b> (Gaelic Lane), <b>Almondine</b> (Thistle Street), <b>Cognito</b>, <b>The Long Dog Café</b> (explicitly family-friendly) and <b>Corner Tree Café</b>. The highest-<em>intent</em> venue is <b>VIP Space Aberdeen</b>, a city-centre baby-and-toddler hub running bump and baby groups — approach the owner directly. Chains like JoJo Maman Bébé (Bon Accord) and Mamas &amp; Papas (Union Square) may need head-office sign-off, so ask the store manager first. Libraries with family footfall (Tillydrone's community campus, Bucksburn, Mastrick, Cults, Central) are free but staff-vetted and slower.</p>
+      <p>The conversion engine is the QR code, and getting it wrong makes the whole campaign unmeasurable. <b>Use dynamic QR codes, not static</b> — they let you change the destination after printing and give per-code scan analytics. Encode a branded short URL (e.g. <code>bambino.so/aberdeen</code>) with a disciplined UTM scheme: <code>utm_medium=qr</code> held constant, <code>utm_source</code> set per venue, and <code>utm_content</code> set per hook — so your 30 written hook/sub-hook pairs become a built-in A/B test that tells you which message actually earns signups. Crucially, <b>one code per venue (or per hook), not one for the whole campaign.</b> The scan must land on a fast, mobile-first page whose only job is email capture — not the App Store, not a homepage. After launch you redirect the same dynamic codes to the App Store without reprinting a thing.</p>
+      <p>For print: produce <b>A5 for cafés, A4 for clinic/library boards, plus A6 take-away cards</b> for people who pocket rather than scan. Set artwork at 300 DPI, CMYK, 3mm bleed, on 170gsm silk. <b>Laminate every clinic-bound copy</b> (matte, to avoid scan glare) — this satisfies the NHS wipe-clean infection-control rule and doubles durability. Keep a clear quiet-zone around the code, high contrast (dark on light), the human-readable URL printed beneath, and a quiet-voice CTA — "See who else is due — join the list," not "Scan now!"</p>
+
+      <div class="block-h">Risks &amp; blockers</div>
+      <div class="risk">
+        <p><strong>NHS placement is slow and partial.</strong> Assume the hospital and most surgeries say no or take weeks. Never place anything in a clinical setting without explicit staff consent — unauthorised material gets removed and burns goodwill you may want later for the partnership pillar.</p>
+        <p><strong>No published NHS Grampian written policy could be confirmed</strong> — the guidance here (wipe-clean/behind-glass, no commercial material, practice-manager gatekeeping) is synthesised from NHS Scotland norms and is directionally reliable, but Aberdeen-specific certainty requires phoning the practices directly.</p>
+        <p><strong>Café posters get buried or binned.</strong> Mitigate with explicit owner consent, a monthly refresh, and slightly premium stock. <strong>GDPR:</strong> the moment you capture an email you're a data controller — the landing page needs a consent checkbox, a one-line notice, and a linked privacy policy.</p>
+      </div>
+
+      <div class="block-h">Prioritised next actions</div>
+      <ol class="actions">
+        <li><b>Build the measurement spine before anything prints.</b> Buy a dynamic-QR plan, register the branded short domain, set up the UTM scheme, and stand up the single-purpose mobile waitlist page (email + consent + privacy line). Without this the campaign is unmeasurable.</li>
+        <li><b>Generate one unique code per venue/hook and send artwork to print</b> — A5/A4/A6 at 300 DPI / CMYK / 3mm bleed / 170gsm, matte lamination on clinic copies. Start with ~40–60 posters and a few hundred cards.</li>
+        <li><b>Walk the Tier 1–2 route in person this week</b> — the West End café cluster plus VIP Space Aberdeen. Poster in hand, story first, ask consent, offer a monthly refresh. This is where the first fortnight's signups come from.</li>
+        <li><b>Open the slow tracks in parallel by phone/email</b> — practice managers at antenatal-running surgeries (Camphill, Albyn, Rubislaw, King's, Carden), NHS Grampian Communications for Aberdeen Maternity Hospital, and the libraries — asking their process for a free community resource.</li>
+        <li><b>After 2–3 weeks, read the dashboard and reallocate.</b> Kill the venues and hooks that aren't scanning, reprint for those that are, and let data — not assumptions — decide where the rest of the posters and minimal budget go.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- PILLAR 2: FACEBOOK -->
+<section id="facebook">
+  <div class="wrap">
+    <div class="section-label">Pillar Two</div>
+    <h2 class="section-title">Facebook community cold-start</h2>
+    <p class="framing">You can't rent trust in other people's groups. You have to own a room and earn standing in theirs, slowly.</p>
+
+    <div class="pillar">
+      <div class="num">PILLAR 02 — OWNED COMMUNITY</div>
+      <h3>The rejection was clarifying, not a setback</h3>
+      <div class="frame">Build an owned, hyper-local Aberdeen pregnancy group seeded warm before launch — and repair the rival-admin relationships with patience, not a second pitch.</div>
+
+      <div class="block-h">Key findings</div>
+      <p>The promotional-post rejection isn't a failure of message — it's a structural fact. Admins exist to keep their space from feeling like a marketplace, and most groups auto-decline anything that reads promotional before a human even sees it. The strategic implication is decisive and on-brand: <b>you cannot rent trust in borrowed groups; you own a space and earn standing in theirs slowly.</b> For a near-term goal of email growth, an owned group is a far better waitlist engine than a brand page or borrowed audience ever would be.</p>
+      <p>The cold-start is beaten not by chasing scale but by manufacturing the <em>feeling</em> of a warm room before it is one. Hyperlocal-plus-life-stage is a moat: a group of 80 genuinely-local expectant parents feels more valuable than a generic 8,000-member national one — exactly the insight Mush built a product on by matching mums by location and stage. You only need ~20–50 real members and a steady cadence of warm posts to cross the threshold where members start posting unprompted; documented organic groups (Eden Fried's 0→500 in 2.5 months, The Motherload's 8 founders to 10,000+) all started from single-digit seeds and grew on feeling, not spend.</p>
+      <p>Seeding discipline matters. <b>Pre-fill the room before anyone arrives</b> — seed 8–12 starter posts (a warm intro video from the founder and his wife, a pinned welcome, open questions, a poll, a local-recommendation thread) so a new joiner lands somewhere visibly alive. Then seed 15–25 warm Aberdeen contacts personally — not a mass invite. The single most reliable mechanic, and the one most aligned with the brand, is <b>recognition over recruitment</b>: thank contributors by name, award "Founding Member" badges, surface members' own questions back as posts. 98% of members say they join for belonging, not content — almost word-for-word the brand thesis. And the anti-spam rule throughout: <b>never post the app. The group is the product.</b></p>
+      <p>The rival admins who rejected you are the ~5–10 most influential people for your whole local strategy, so repair carefully and never re-pitch the rejected thing. Send one warm, non-defensive message acknowledging the rejection and asking what they <em>do</em> welcome; then quietly contribute helpful, rule-following comments in their groups for weeks before any ask. When you ask, <b>offer first</b> — co-host a free bump-photo meetup, cross-promote their events — and frame your group as a complementary, pregnancy-stage-specific sibling, not a rival. Realistically you need two or three allies, not all of them. For discovery, name the group for what people search with the locality in it (e.g. "Aberdeen Pregnancy &amp; Mums-to-Be") and keep "Bambino" out of the title — that's what reads promotional.</p>
+      <p>The group's job is to become the waitlist's top of funnel. Make one of three join questions a GDPR-compliant email opt-in for a genuine lead magnet (an Aberdeen pregnancy guide, or Bambino Cam early access). One critical operational note: <b>screenshot and export join answers immediately — once you approve a member, those answers are permanently inaccessible</b> — and send a welcome email the moment you capture an address.</p>
+
+      <div class="block-h">Risks &amp; blockers</div>
+      <div class="risk">
+        <p><strong>GDPR is the biggest exposure.</strong> A join-question email capture is only lawful if consent is explicit, freely given, and purpose-stated, with the option to join <em>without</em> giving an email. Keep the screenshot/export as your consent record.</p>
+        <p><strong>Admin relationships are fragile and reputational</strong> — Aberdeen is small, and a heavy-handed second approach could burn local goodwill widely. Stay value-first and accept some won't engage.</p>
+        <p><strong>Founder time is the real constraint,</strong> and <strong>pregnancy groups attract vulnerable people</strong> (loss, medical questions). Build ritual templates and batch-scheduling early, set a no-medical-advice rule, moderate gently, and recruit a trusted volunteer mod once you have one.</p>
+      </div>
+
+      <div class="block-h">Prioritised next actions</div>
+      <ol class="actions">
+        <li><b>Create the group today</b> with a local-keyword name, location/category set, a "quiet belonging" description, and a pinned welcome video. Pre-seed 8–12 starter posts so it's never an empty room.</li>
+        <li><b>Write three join questions, one a GDPR-clean email opt-in</b> for a real lead magnet. Set up the screenshot-and-export routine and an instant welcome email before letting anyone in.</li>
+        <li><b>Personally seed 15–25 warm Aberdeen contacts this week</b> with a one-line human invite — existing waitlist, antenatal and real-life network, the wife's network — and reply to every early post within hours.</li>
+        <li><b>Stand up the weekly ritual calendar</b> — Bump Day, Wins &amp; Wobbles, Aberdeen Ask, Recipe of the Week — and batch-schedule the first two weeks so cadence is visible from day one.</li>
+        <li><b>Start the admin-repair track in parallel</b> — one warm message to each rejecting admin, then 2–3 weeks of genuinely helpful, non-promotional contribution in their groups before any reciprocal offer.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- PILLAR 3: NHS / NCT -->
+<section id="nhs">
+  <div class="wrap">
+    <div class="section-label">Pillar Three</div>
+    <h2 class="section-title">NHS Grampian &amp; NCT partnership</h2>
+    <p class="framing">The WhatsApp group midwives already encourage is the habit you're replacing. The institution around it is the part to handle with care.</p>
+
+    <div class="pillar">
+      <div class="num">PILLAR 03 — PARTNERSHIPS · HIGHEST COMPLIANCE</div>
+      <h3>Pursue visibility, not endorsement — at least at first</h3>
+      <div class="frame">Your pitch is true to how cohorts behave. Win it by entering through the Maternity Voices Partnership and NCT, staying firmly non-clinical, and building compliance foundations before you ask for anything.</div>
+
+      <div class="block-h">Key findings</div>
+      <p>The good news first: your core pitch is true to behaviour. Antenatal classes run in cohorts of roughly 8–12 women of similar gestation and locality, and midwives are actively encouraged to help those friendships form — "participants often set up WhatsApp groups to stay in touch." So you're replacing a clunky, professionally-endorsed default, not inventing demand. But a critical decision hides inside the pitch: <b>you must choose between pursuing "endorsement" and merely "permission to be visible."</b> Endorsement (a midwife formally recommends Bambino) triggers the full weight of NHS information governance, DTAC, clinical safety and procurement. Visibility (an MVP shares it, a midwife informally mentions "some parents use this") is dramatically lower-friction — and is where every fast-growing comparable started. <b>For waitlist growth on a bootstrap budget, play the visibility game first and design explicitly to stay out of the endorsement game until you have resources.</b></p>
+      <p>The right first door is <b>not a midwife and not the Head of Midwifery — it's the Grampian Maternity Voices Partnership (GMVP)</b>, the designated, independently-led channel for service-user input (<code>chair.grampianmvp@gmail.com</code>). Approach it for a discovery conversation, not a pitch. From there the relevant roles unfold in order: GMVP volunteers → antenatal class coordinators (closest to the cohort-WhatsApp behaviour) → community midwife team leads → infant feeding lead → and only much later, with traction and a compliance pack, the Head of Midwifery. Approaching the top cold routes you straight into procurement and stalls you for months. Usefully, NHS Grampian already points parents at apps (Ready Steady Baby is offered "via app or paper"), which normalises the ask.</p>
+      <p>The comparables are instructive. <b>Mush</b> is your closest analogue — a free, non-regulated connect-mums-by-location app that became an NHS England partner with hundreds of health visitors recommending it, all via word-of-mouth framed around <b>loneliness and maternal mental health</b>, never as a medical tool. That framing is your unlock: it's a recognised public-health priority, it's non-clinical, and it gives staff a legitimate reason to mention you. <b>Baby Buddy</b> shows full endorsement is achievable but only as a charity with multi-year evaluation and NHS-funded localisation — a year-2+ path, though its "local version a health board pays for" model maps perfectly onto your local-community feature. <b>Peanut</b> proves you don't need the NHS to grow at all. The throughline: stay non-clinical, lead with connection, and treat the NHS as a credibility accelerant, not a prerequisite or a bottleneck.</p>
+      <p>Run <b>NCT Aberdeen City and Shire</b> in parallel from day one — it's faster and far lower-compliance. Branches are volunteer-led local parents looking for things that genuinely help families connect. Lead with "free, made-in-Aberdeen, local connection tool," offer value first (co-host a meet-up, offer your events feature as free infrastructure, provide free Bambino Cam sessions at a branch event), and frame Bambino as complementary to their paid courses, not competitive. The "made in Aberdeen, bootstrapped, for local parents" story is a genuine asset with both NCT and GMVP. For the referral flow itself, make the unit the <em>cohort</em>, not the institution: a "start a group in under 30 seconds" flow that mirrors the WhatsApp moment exactly, shared via a QR on materials the parent or volunteer owns — never asking NHS staff to display branded materials in clinical space until you have a sponsor and IG clearance. The natural timing anchor is ~20–24 weeks, when cohorts form.</p>
+
+      <div class="block-h">Risks &amp; blockers</div>
+      <div class="risk">
+        <p><strong>Marketing language could accidentally create a medical device.</strong> Intended purpose is everything: a claim like "spot the warning signs" or "know if your baby is okay" could reclassify Bambino as regulated. Write a one-page "claims firewall" — Bambino connects, informs and remembers; it does not diagnose, monitor, screen or advise — and audit every screen, listing and leaflet against it.</p>
+        <p><strong>A safeguarding incident in an NHS/NCT-adjacent product is existential.</strong> A community product for vulnerable parents <em>will</em> surface disclosures of abuse, self-harm and perinatal crisis. You need community guidelines, reporting/moderation tooling, and a documented escalation/signposting policy before any partnership conversation — a real operating cost, not a checkbox.</p>
+        <p><strong>GDPR is acute</strong> given pregnancy, location, chat, DMs and Bambino Cam photos about a vulnerable group. Minimum posture: ICO registration, plain-English privacy notice, a DPIA, UK/EEA data residency, and private-by-default photos. <strong>DTAC/endorsement and the Ready Steady Baby pack are the hardest routes, not the easiest</strong> — de-prioritise them. An <strong>ORCHA assessment</strong> is the proportionate first "official credibility" milestone.</p>
+      </div>
+
+      <div class="block-h">Prioritised next actions</div>
+      <ol class="actions">
+        <li><b>Write the one-page "claims firewall" and audit every surface against it this week</b> — App Store copy, website, waitlist page, any leaflet. Free, fast, and protects the whole pillar. Non-negotiable before any outreach.</li>
+        <li><b>Open the NCT Aberdeen City and Shire conversation</b> — fastest channel, lowest compliance. Lead with the free, made-in-Aberdeen story plus an offer to support a local meet-up; aim to seed one cohort within a month.</li>
+        <li><b>Email GMVP for a discovery conversation, not a pitch</b> — "we're building a tool to replace the WhatsApp default midwives already encourage; we'd value your view on doing it responsibly." This warms the NHS side correctly and yields free compliance feedback.</li>
+        <li><b>Stand up the minimum compliance baseline in parallel</b> — ICO registration, privacy notice, a DPIA covering chat/DMs/location/photos, and a written safeguarding/escalation policy. Prerequisites for everything downstream.</li>
+        <li><b>Scope an ORCHA assessment as your first official credibility milestone</b> — the proportionate trust-mark NHS Scotland already uses, far cheaper than DTAC, something you can point GMVP, NCT and midwives to within ~6 months.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- PILLAR 4: LINKEDIN -->
+<section id="linkedin">
+  <div class="wrap">
+    <div class="section-label">Pillar Four</div>
+    <h2 class="section-title">LinkedIn acquisition</h2>
+    <p class="framing">Wrong as an ad platform. Genuinely right as a quiet, founder-led, Aberdeen-local trust channel.</p>
+
+    <div class="pillar">
+      <div class="num">PILLAR 04 — FOUNDER-LED ORGANIC</div>
+      <h3>Skip the ads. Tell the Aberdeen working-parent story.</h3>
+      <div class="frame">LinkedIn won't drive volume — but as a founder narrative engine for considered, high-trust waitlist sign-ups, it fits "quiet belonging" better than almost anywhere, and it's free.</div>
+
+      <div class="block-h">Key findings</div>
+      <p>The honest answer is mostly no for ads, surprisingly yes for organic — and the distinction is everything. LinkedIn is a professional-context platform where people arrive in "work brain," and only ~4% of B2C marketers use it for a reason. But three things rescue it for your specific case: your target is unusually well-defined by profession and geography (you can't target "pregnant," but Aberdeen's energy/NHS/university/tech workers sit squarely in the 28–40 parenting band); <b>your metric is an email waitlist, not installs</b> — a low-commitment, high-trust action that is LinkedIn's actual sweet spot; and the <b>working-parent / parental-leave narrative is native LinkedIn content</b>. Pregnancy <em>as it intersects with professional life</em> is one of the few ways a baby app belongs there without feeling out of place.</p>
+      <p>Aberdeen sharpens the wedge. Energy dominates (80%+ of UK oil &amp; gas employment, high incomes, high LinkedIn usage) and brings a culture-specific pain point national brands ignore: <b>the offshore / rotational working parent</b> — managing pregnancy while a spouse is offshore for weeks. That's an emotionally resonant, distinctly Aberdeen story, and the city's "village" feel — closely connected, quickly in a room with the right people — is the perfect substrate for an understated, recognition-over-reassurance brand. Lean into hyper-local specificity; generic UK pregnancy content will be ignored.</p>
+      <p>The format evidence is clear: <b>post as the founder, not as "Bambino."</b> Personal profiles get ~70% more reach than company pages, and a handful of posts do most of the work (in one documented case, ~80% of followers came from 10 posts). You don't need to be prolific — you need 2–3 stories that strike a nerve. Carousels and candid, honest text posts about real problems outperform polished content, and <b>commenting thoughtfully on Aberdeen energy/NHS/startup posts is your highest-ROI hour</b> — free, hyper-targeted distribution. "Quiet belonging" is the opposite of what LinkedIn punishes: document, don't market; end posts with recognition ("if you've felt this, you're not alone") not "download now"; write the specific, shareable "nobody warns you the loneliest part of a first pregnancy in a new city…" rather than generic reassurance.</p>
+      <p>On paid, the recommendation is unambiguous: <b>do not run LinkedIn Lead Gen ads.</b> Three problems compound — CPLs run roughly £70–100 (indefensible for a free app's email list), meaningful testing needs £2,000–3,000/month, and your audience is far below the ~50,000 LinkedIn recommends, so a single-city parenting segment triggers "audience too narrow" and you can't even target "pregnant." This is a platform-fit problem, not a budget one; don't keep retrying. Run it instead as a free, founder-led build-in-public habit: 3–4 posts/week (one good post a week as the floor), driven by a lightweight "running note" of four buckets — a number that moved, a decision and its reasoning, something a parent taught you, and a point-of-view the industry gets wrong ("pregnancy apps sell anxiety; I'm building for belonging").</p>
+
+      <div class="block-h">Risks &amp; blockers</div>
+      <div class="risk">
+        <p><strong>This is not a primary acquisition channel — don't pretend it is.</strong> Realistic role: tens, not hundreds, of high-quality sign-ups plus relationships, press and partnership inbound. For raw volume, Instagram/TikTok (the wife's strength), Facebook, and the NHS/NCT partnerships will outperform it.</p>
+        <p><strong>The whole strategy rests on founder consistency,</strong> and virality is back-loaded — weeks of apparent silence before something lands. A founder who hates posting will quietly abandon this; build the near-zero-effort "running note" habit first.</p>
+        <p><strong>Expect lurker conversion.</strong> Pregnancy is intimate; many will engage privately and never publicly like or comment. Judge success by waitlist sign-ups and DMs, not public engagement — and keep the waitlist counter hidden until it's flattering.</p>
+      </div>
+
+      <div class="block-h">Prioritised next actions</div>
+      <ol class="actions">
+        <li><b>Set up the founder profile, not a brand campaign.</b> Optimise your personal headline/about to quietly signal what you're building; create a minimal company page for legitimacy only; post as <em>you</em> from now on.</li>
+        <li><b>Start the four-bucket running note today and write your first POV post</b> — lead with the Aberdeen offshore working-parent story or the "apps sell anxiety, I build for belonging" angle. End with recognition and a soft waitlist invite. Commit to 3 posts/week for six weeks before judging.</li>
+        <li><b>Spend 30 minutes a day commenting</b> in Aberdeen energy, NHS Grampian, RGU/University and working-parent networks — your free, hyper-targeted distribution engine, and more important than your own posts in month one.</li>
+        <li><b>Formally take LinkedIn ads off the table</b> and redirect that energy to the wife's short-form video repurposed natively to LinkedIn, plus one small local-community touchpoint.</li>
+        <li><b>Stand up the waitlist plumbing with momentum mechanics</b> — a referral/early-access incentive, a hidden-until-flattering "X parents joined" counter, and a simple 4–6 week nurture email so LinkedIn-sourced sign-ups stay warm to launch.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- SEQUENCING -->
+<section id="sequencing">
+  <div class="wrap">
+    <div class="section-label">Putting it together</div>
+    <h2 class="section-title">Recommended sequencing</h2>
+    <p class="framing">Effort versus impact, and a 90-day order that front-loads the channels you control and lets the slow, high-value ones compound in the background.</p>
+
+    <table class="matrix">
+      <thead>
+        <tr><th>Pillar</th><th>Effort</th><th>Near-term impact</th><th>Why this order</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b>Facebook community</b></td>
+          <td><span class="tag med">Medium</span></td>
+          <td><span class="tag hi">High</span></td>
+          <td>Fully founder-controlled, free, converts directly to email. The fastest owned waitlist engine — start day one.</td>
+        </tr>
+        <tr>
+          <td><b>Poster campaign</b></td>
+          <td><span class="tag med">Medium</span></td>
+          <td><span class="tag hi">High</span></td>
+          <td>Low cost, executable this week, measurable via tracked QR. Independent venues deliver in the first fortnight.</td>
+        </tr>
+        <tr>
+          <td><b>LinkedIn (organic)</b></td>
+          <td><span class="tag lo">Low</span></td>
+          <td><span class="tag med">Modest</span></td>
+          <td>Free and quick to start, but back-loaded and low-volume. A steady background habit, not a sprint.</td>
+        </tr>
+        <tr>
+          <td><b>NHS Grampian &amp; NCT</b></td>
+          <td><span class="tag lo">High</span></td>
+          <td><span class="tag lo">Slow-burn</span></td>
+          <td>Highest compliance and longest timeline, but the deepest credibility. Start the foundations now; expect payoff in quarters.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="seq-grid">
+      <div class="seq-card">
+        <div class="phase">Days 0–30 · Build &amp; seed</div>
+        <h4>Foundations first</h4>
+        <p>Ship the waitlist page + tracked QR spine. Create and warm-seed the Facebook group. Print and walk the West End café route. Write the "claims firewall." Set up the founder LinkedIn profile and running note.</p>
+      </div>
+      <div class="seq-card">
+        <div class="phase">Days 30–60 · Compound</div>
+        <h4>Rhythm &amp; relationships</h4>
+        <p>Hit a visible group cadence and recognition rituals. Open NCT and GMVP discovery conversations. Begin admin-repair contributions. Sustain 3 LinkedIn posts/week. Open the slow NHS surgery/library tracks. Stand up the compliance baseline (ICO, DPIA, safeguarding).</p>
+      </div>
+      <div class="seq-card">
+        <div class="phase">Days 60–90 · Read &amp; reallocate</div>
+        <h4>Double down on what works</h4>
+        <p>Read the QR dashboard; reprint winners, kill the rest. Make first NCT/admin partnership offers. Scope the ORCHA assessment. Find the 2–3 LinkedIn stories that landed and lean in. Let data decide where the remaining effort and minimal budget go.</p>
+      </div>
+    </div>
+
+    <div class="callout">
+      <p><b>The one thread that ties it together.</b> Every pillar is a different doorway into the same room: a single, mobile-first waitlist page that turns local attention into a consented email. Build that first, instrument it with per-source tracking, and the four pillars stop being separate campaigns and become one measurable funnel — with the channels you control (posters, the group) carrying the near-term numbers while the slow, high-trust ones (NHS, NCT, LinkedIn) compound quietly underneath. That sequencing is also, not coincidentally, the most "quiet belonging" way to grow: useful and local first, asking last.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="brand"><span class="dot">●</span> Bambino</div>
+    <p style="margin:12px 0 0;">Generated by Bambino Marketing Research Agent · 21 June 2026<br>
+    Findings synthesised from open web research across four marketing pillars. Verify Aberdeen venue details, NHS Grampian policy specifics, and current ad benchmarks before committing spend.</p>
+  </div>
+</footer>
+
+</body>
+</html>
